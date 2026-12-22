@@ -1,12 +1,25 @@
+# Operating system
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Editors
 .idea/
 .vscode/
-__pycache__/
-*.py[cod]
-node_modules/
+*.swp
+
+# Local agent folders and installs made while testing
+/.agents/
+/.claude/
+/.codex/
+/skills-lock.json
+
+# Secrets
+.env
+.env.*
+
+# Temporary and generated files
 *.log
 *.tmp
-.skills-manager.lock
-*.pyc
+__pycache__/
+node_modules/

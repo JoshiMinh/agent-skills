@@ -1,511 +1,450 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>Agent Skills — Production-Grade AI Agent Skills</title>
-  <meta name="description" content="Curated production-grade AI agent skills for Google Antigravity, Claude Code, Cursor, and open agent ecosystems.">
-  
-  <!-- Modern SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 16 4-4-4-4'/%3E%3Cpath d='m6 8-4 4 4 4'/%3E%3Cpath d='m14.5 4-5 16'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<title>Agent Skills</title>
+<meta name="description" content="Reusable agent skills by JoshiMinh. Browse, read, and install them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0a0a;
+    --surface: #121212;
+    --raised: #1b1b1b;
+    --line: #262626;
+    --line-strong: #404040;
+    --text: #ededed;
+    --muted: #a3a3a3;
+    --faint: #8a8a8a;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  main:focus { outline: none; }
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Marked & Highlight.js for direct Markdown rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  .i {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
-  <!-- Tailwind Play CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Geist', 'sans-serif'],
-            mono: ['Geist Mono', 'monospace'],
-          },
-          colors: {
-            background: '#09090b',
-            surface: '#121215',
-            surfaceSecondary: '#18181b',
-            border: '#27272a',
-            borderHover: '#3f3f46',
-            primary: '#3b82f6',
-            muted: '#71717a',
-          }
-        }
-      }
-    }
-  </script>
+  .container { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
 
-  <style>
-    body {
-      background-color: #09090b;
-      color: #fafafa;
-      font-family: 'Geist', sans-serif;
-    }
-    
-    .glass-header {
-      background: rgba(9, 9, 11, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid #27272a;
-    }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .container { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; }
+  .brand { display: flex; align-items: center; gap: .55rem; font: 600 .9rem var(--mono); text-decoration: none; }
+  .brand .i { width: 1.3rem; height: 1.3rem; }
+  .brand span { color: var(--faint); }
 
-    /* Markdown preview styles */
-    .prose-custom {
-      color: #d4d4d8;
-      line-height: 1.7;
-    }
-    .prose-custom h1 {
-      color: #fafafa;
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-top: 1.5rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid #27272a;
-      padding-bottom: 0.5rem;
-    }
-    .prose-custom h2 {
-      color: #f4f4f5;
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin-top: 1.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .prose-custom h3 {
-      color: #e4e4e7;
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-top: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-    .prose-custom p {
-      margin-bottom: 1rem;
-    }
-    .prose-custom ul, .prose-custom ol {
-      margin-left: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .prose-custom ul { list-style-type: disc; }
-    .prose-custom ol { list-style-type: decimal; }
-    .prose-custom li { margin-bottom: 0.35rem; }
-    .prose-custom code {
-      background-color: #1f1f23;
-      color: #93c5fd;
-      padding: 0.15rem 0.4rem;
-      border-radius: 0.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.875em;
-    }
-    .prose-custom pre {
-      background-color: #121215;
-      border: 1px solid #27272a;
-      border-radius: 0.5rem;
-      padding: 1rem;
-      overflow-x: auto;
-      margin-bottom: 1.25rem;
-    }
-    .prose-custom pre code {
-      background: transparent;
-      padding: 0;
-      color: #e4e4e7;
-      font-size: 0.9em;
-    }
-    .prose-custom hr {
-      border: 0;
-      border-top: 1px solid #27272a;
-      margin: 1.5rem 0;
-    }
-    .prose-custom blockquote {
-      border-left: 3px solid #3b82f6;
-      padding-left: 1rem;
-      color: #a1a1aa;
-      margin: 1rem 0;
-    }
-    .prose-custom table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 1.25rem;
-      font-size: 0.9rem;
-    }
-    .prose-custom th, .prose-custom td {
-      border: 1px solid #27272a;
-      padding: 0.6rem 0.8rem;
-      text-align: left;
-    }
-    .prose-custom th {
-      background-color: #18181b;
-      font-weight: 600;
-      color: #fafafa;
-    }
-  </style>
+  .btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .4rem .8rem;
+    font: 500 .82rem system-ui, sans-serif;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--line-strong); background: #232323; }
+
+  main.container { padding-block: 3rem 4rem; }
+  h1 { margin: 0; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.025em; }
+  .lede { max-width: 38rem; margin: .6rem 0 0; color: var(--muted); }
+
+  .cmd {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    max-width: 38rem;
+    margin-top: 1.5rem;
+    padding: .45rem .45rem .45rem .9rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .cmd > .i { color: var(--faint); }
+  .cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: .82rem var(--mono); }
+  .cmd .btn { min-width: 6.25rem; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin: 2.75rem 0 1rem; }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: min(22rem, 100%);
+    padding: 0 .75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--faint);
+  }
+  .search:focus-within { border-color: var(--muted); }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    padding: .55rem 0;
+    font: inherit;
+    color: var(--text);
+    background: none;
+    border: 0;
+    outline: 0;
+  }
+  kbd { padding: 0 .4rem; font: .72rem var(--mono); border: 1px solid var(--line-strong); border-radius: 4px; }
+  .count { margin: 0; font-size: .82rem; color: var(--faint); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: .75rem; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1.1rem;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: border-color .15s, background .15s;
+  }
+  .card:hover { border-color: var(--line-strong); background: var(--raised); }
+  .card > .i { align-self: flex-end; color: var(--faint); }
+  .card-head { display: flex; align-items: center; gap: .75rem; }
+  .tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+  }
+  .tile .i { width: 1.25rem; height: 1.25rem; }
+  .name { min-width: 0; font: 600 .85rem var(--mono); overflow-wrap: anywhere; }
+  .desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: auto 0 0; padding: 0; list-style: none; }
+  .tags li { padding: 0 .55rem; font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; }
+
+  .detail { max-width: 46rem; margin: 0 auto; }
+  .title { display: flex; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+  .title .tile { width: 3.25rem; height: 3.25rem; border-radius: 12px; }
+  .title .tile .i { width: 1.6rem; height: 1.6rem; }
+  .meta { margin: 0; font: .78rem var(--mono); color: var(--faint); overflow-wrap: anywhere; }
+  .detail .tags { margin: 1rem 0 0; }
+  .actions { margin-top: .75rem; }
+
+  .md { margin-top: 2rem; padding: .5rem 1.5rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .md h2 { margin: 1.75rem 0 .5rem; font-size: 1.05rem; }
+  .md h3 { margin: 1.25rem 0 .5rem; font-size: .95rem; }
+  .md ul, .md ol { padding-left: 1.25rem; }
+  .md li { margin: .25rem 0; }
+  .md li::marker { color: var(--faint); }
+  .md code { padding: .1rem .3rem; font: .85em var(--mono); background: var(--raised); border-radius: 4px; }
+  .md pre { padding: .9rem 1rem; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+  .md pre code { padding: 0; background: none; }
+  .md table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .85rem; }
+  .md th, .md td { padding: .45rem .75rem; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  .md th { background: var(--raised); }
+
+  .notice { display: grid; justify-items: start; gap: .9rem; }
+  .notice > .i { width: 2rem; height: 2rem; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); color: var(--faint); font-size: .8rem; }
+  footer .container { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+  footer a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 560px) {
+    main.container { padding-top: 2rem; }
+    kbd { display: none; }
+    .md { padding-inline: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
 </head>
-<body class="min-h-screen flex flex-col bg-background text-zinc-100 antialiased selection:bg-blue-600 selection:text-white">
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m8 0h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m7 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Zm0 6v4m0 3h.01"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm7 0v5h5"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11m-2-2 4 4m1-8v4m-2-2h4M6 4v4M4 6h4"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16m-5 0h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7Zm14 0-3 7a3 3 0 0 0 6 0l-3-7Z"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 5a2 2 0 0 1 4 0v1h4a1 1 0 0 1 1 1v3h-1a2 2 0 0 0 0 4h1v5a1 1 0 0 1-1 1h-4v-1a2 2 0 0 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h4V5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6l-7-3Zm-3 9 2 2 4-4"/></symbol>
+</svg>
 
-  <!-- Header with integrated search bar -->
-  <header class="sticky top-0 z-40 glass-header px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
-    <!-- Brand -->
-    <div class="flex items-center gap-2.5 shrink-0">
-      <a href="./" class="font-semibold text-sm tracking-tight text-white hover:text-zinc-200 transition-colors">
-        agent-skills
-      </a>
-      <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800">
-        JoshiMinh
-      </span>
-    </div>
-
-    <!-- Search in Topbar -->
-    <div class="relative flex-1 max-w-sm mx-auto">
-      <svg class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-      </svg>
-      <input 
-        type="text" 
-        id="searchInput" 
-        placeholder="Search skills or keywords... (⌘K)" 
-        class="w-full bg-surface border border-border rounded-lg pl-8 pr-7 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-        oninput="filterSkills()"
-      >
-      <button 
-        id="clearSearchBtn" 
-        onclick="clearSearch()" 
-        class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 p-0.5 rounded"
-      >
-        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <!-- GitHub Link -->
-    <div class="flex items-center gap-3 shrink-0">
-      <a href="https://github.com/JoshiMinh/agent-skills" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg border border-border bg-surfaceSecondary hover:bg-zinc-800 text-zinc-300 transition-colors flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        <span>GitHub</span>
-      </a>
-    </div>
-  </header>
-
-  <!-- Clean Page Header -->
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 text-center">
-    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-2.5">
-      Production AI Agent Skills
-    </h1>
-    <p class="text-zinc-400 max-w-lg mx-auto text-xs sm:text-sm leading-relaxed mb-6">
-      Standardized engineering playbooks for Antigravity, Claude Code, Cursor, and autonomous agent workflows.
-    </p>
-
-    <!-- Global Quick Install Bar -->
-    <div class="max-w-md mx-auto bg-surface border border-border rounded-lg p-1.5 flex items-center justify-between shadow-lg">
-      <div class="flex items-center gap-2 pl-2 overflow-x-auto text-xs font-mono text-zinc-300 select-all">
-        <span class="text-zinc-500">$</span>
-        <span>npx skills add JoshiMinh/agent-skills --copy -y</span>
-      </div>
-      <button onclick="copyCommand('npx skills add JoshiMinh/agent-skills --copy -y', this)" class="shrink-0 ml-2 px-2.5 py-1 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-medium rounded-md transition-all">
-        Copy
-      </button>
-    </div>
-  </section>
-
-  <!-- Skills Grid -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-1">
-    <div id="loadingIndicator" class="text-center py-16 text-zinc-500 text-xs sm:text-sm">
-      <div class="inline-block animate-spin w-5 h-5 border-2 border-zinc-500 border-t-blue-500 rounded-full mb-3"></div>
-      <p>Fetching skills directly from repository...</p>
-    </div>
-
-    <div id="skillsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
-      <!-- Dynamically Injected Cards -->
-    </div>
-
-    <div id="noResults" class="hidden text-center py-16 text-zinc-500 text-sm">
-      No agent skills match your search.
-    </div>
-  </main>
-
-  <!-- Full Markdown Documentation Modal -->
-  <div id="docModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6" onclick="closeModalOnBackdrop(event)">
-    <div class="bg-surface border border-border rounded-xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-      <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-border flex items-center justify-between bg-surfaceSecondary shrink-0">
-        <div>
-          <div class="flex items-center gap-2">
-            <h3 id="modalTitle" class="font-bold text-base text-white">Skill Documentation</h3>
-            <span id="modalBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/30">v1.0.0</span>
-          </div>
-          <p id="modalPath" class="text-xs text-zinc-400 font-mono mt-0.5">skill-name/SKILL.md</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="modalCopyBtn" class="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 rounded-lg border border-border transition-colors">
-            Copy Install Command
-          </button>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-white p-1.5 rounded-lg hover:bg-zinc-800 transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Modal Body (Rendered Markdown) -->
-      <div id="modalContent" class="p-6 sm:p-8 overflow-y-auto prose-custom">
-        <!-- Rendered markdown content -->
-      </div>
-    </div>
+<header>
+  <div class="container">
+    <a class="brand" href="#"><svg class="i"><use href="#i-box"/></svg>joshiminh<span>/</span>agent-skills</a>
+    <a class="btn" href="https://github.com/JoshiMinh/agent-skills"><svg class="i"><use href="#i-github"/></svg>GitHub</a>
   </div>
+</header>
 
-  <!-- Footer -->
-  <footer class="border-t border-border py-6 px-4 text-center text-xs text-zinc-500 bg-surface">
-    <p>Agent Skills by <a href="https://github.com/JoshiMinh" target="_blank" class="text-zinc-400 hover:text-white underline">JoshiMinh</a></p>
-  </footer>
+<main class="container" id="main" tabindex="-1">
+  <section id="home">
+    <h1>Agent Skills</h1>
+    <p class="lede">Reusable playbooks for coding agents. Open one to read it, or install the whole set.</p>
+    <div class="cmd">
+      <svg class="i"><use href="#i-terminal"/></svg>
+      <code>npx skills add JoshiMinh/agent-skills --copy -y</code>
+      <button class="btn" type="button" data-copy><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search skills" aria-label="Search skills" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <p class="count" id="count" role="status">Loading skills…</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <div id="view" hidden></div>
+</main>
 
-  <!-- 100% Dynamic Direct Fetch & Parser -->
-  <script>
-    const REPO_OWNER = 'JoshiMinh';
-    const REPO_NAME = 'agent-skills';
+<footer>
+  <div class="container">
+    <span>Built by JoshiMinh</span>
+    <a href="https://github.com/JoshiMinh"><svg class="i"><use href="#i-github"/></svg>@JoshiMinh</a>
+  </div>
+</footer>
 
-    let loadedSkills = [];
+<script>
+  const REPO = 'JoshiMinh/agent-skills';
+  // A local preview reads the files on disk, so unpushed changes show up.
+  const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const ICONS = {
+    'clean-code-refactor': 'wand',
+    'codebase-doctor': 'pulse',
+    'monorepo-reusability': 'layers',
+    'stackbase-license': 'scale',
+    'web-extension-auditor': 'puzzle',
+    'website-compliance-auditor': 'shield'
+  };
+  const $ = id => document.getElementById(id);
+  let skills = [];
 
-    function parseYamlValue(value) {
-      const trimmed = value.trim();
-      if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
-        try {
-          return JSON.parse(trimmed);
-        } catch (error) {
-          return trimmed.slice(1, -1).split(',').map(item => item.trim()).filter(Boolean);
-        }
-      }
-      if ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
-        return trimmed.slice(1, -1);
-      }
-      return trimmed;
+  const escapeHtml = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const tile = slug => `<span class="tile">${icon(ICONS[slug] || 'file')}</span>`;
+  const tagList = tags => `<ul class="tags">${tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>`;
+
+  async function get(url) {
+    const response = await fetch(url, LOCAL ? { cache: 'no-store' } : {});
+    if (!response.ok) throw Object.assign(new Error(response.statusText), { status: response.status });
+    return response;
+  }
+
+  function parseSkill(slug, raw) {
+    const [, head = '', body = raw] = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/) || [];
+    const field = key => (head.match(new RegExp(`^\\s*${key}:[ \\t]*(.*)$`, 'm'))?.[1] || '')
+      .trim().replace(/^["']|["']$/g, '');
+    const heading = body.match(/^\s*# (.+)\r?\n/);
+    let tags = [];
+    try { tags = JSON.parse(field('tags') || '[]'); } catch { /* show no tags */ }
+
+    return {
+      slug,
+      tags,
+      description: field('description'),
+      version: field('version'),
+      title: heading ? heading[1] : slug,
+      html: marked.parse(heading ? body.slice(heading[0].length) : body),
+      searchText: `${slug} ${tags.join(' ')} ${raw}`.toLowerCase()
+    };
+  }
+
+  async function findSlugs() {
+    if (LOCAL) {
+      // `python -m http.server` serves a folder as a list of links.
+      const listing = await (await get('skills/')).text();
+      return [...listing.matchAll(/href="([^"/]+)\/"/g)].map(match => match[1]);
     }
+    const tree = await (await get(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`)).json();
+    return tree.tree
+      .map(item => item.path.match(/^skills\/([^/]+)\/SKILL\.md$/)?.[1])
+      .filter(Boolean);
+  }
 
-    function parseFrontmatter(raw) {
-      const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-      if (!match) {
-        return { frontmatter: {}, body: raw };
-      }
+  async function loadSkills() {
+    // Show any raw HTML in a skill as text.
+    marked.use({ renderer: { html: escapeHtml } });
+    const root = LOCAL ? '' : `https://raw.githubusercontent.com/${REPO}/main/`;
+    const slugs = await findSlugs();
 
-      const frontmatter = {};
-      let section = null;
+    return Promise.all(slugs.map(async slug => {
+      const file = await get(`${root}skills/${slug}/SKILL.md`);
+      return parseSkill(slug, await file.text());
+    }));
+  }
 
-      match[1].split(/\r?\n/).forEach(line => {
-        if (!line.trim() || line.trimStart().startsWith('#')) return;
-        const colonIdx = line.indexOf(':');
-        if (colonIdx <= 0) return;
+  const selected = () => skills.find(skill => skill.slug === location.hash.slice(1));
 
-        const indented = /^\s/.test(line);
-        const key = line.slice(0, colonIdx).trim();
-        const value = line.slice(colonIdx + 1).trim();
+  const matches = () => {
+    const query = $('search').value.trim().toLowerCase();
+    return skills.filter(skill => skill.searchText.includes(query));
+  };
 
-        if (!indented) {
-          section = value ? null : key;
-          frontmatter[key] = value ? parseYamlValue(value) : {};
-        } else if (section && typeof frontmatter[section] === 'object') {
-          frontmatter[section][key] = parseYamlValue(value);
-        }
-      });
+  const card = skill => `
+    <a class="card" href="#${escapeHtml(skill.slug)}">
+      <span class="card-head">${tile(skill.slug)}<span class="name">${escapeHtml(skill.slug)}</span></span>
+      <p class="desc">${escapeHtml(skill.description)}</p>
+      ${tagList(skill.tags)}
+      ${icon('arrow-right')}
+    </a>`;
 
-      return { frontmatter, body: match[2] };
+  function renderGrid() {
+    const found = matches();
+    $('count').textContent = found.length === skills.length
+      ? `${skills.length} skills`
+      : `${found.length} of ${skills.length} skills`;
+    $('grid').innerHTML = found.map(card).join('');
+  }
+
+  const detail = skill => `
+    <article class="detail">
+      <a class="btn" href="#">${icon('arrow-left')}All skills</a>
+      <div class="title">
+        ${tile(skill.slug)}
+        <div>
+          <p class="meta">${escapeHtml(skill.slug)}${skill.version ? ` · v${escapeHtml(skill.version)}` : ''}</p>
+          <h1>${escapeHtml(skill.title)}</h1>
+        </div>
+      </div>
+      <p class="lede">${escapeHtml(skill.description)}</p>
+      ${tagList(skill.tags)}
+      <div class="cmd">
+        ${icon('terminal')}
+        <code>npx skills add ${REPO} --skill ${escapeHtml(skill.slug)} --copy -y</code>
+        <button class="btn" type="button" data-copy>${icon('copy')}Copy</button>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/${REPO}/tree/main/skills/${encodeURIComponent(skill.slug)}">
+          ${icon('github')}View source${icon('external')}
+        </a>
+      </div>
+      <div class="md">${skill.html}</div>
+    </article>`;
+
+  function render() {
+    const skill = selected();
+    $('home').hidden = Boolean(skill);
+    $('view').hidden = !skill;
+    $('view').innerHTML = skill ? detail(skill) : '';
+    document.title = skill ? `${skill.slug} · Agent Skills` : 'Agent Skills';
+    renderGrid();
+  }
+
+  function showError(error) {
+    const limited = error.status === 403 || error.status === 429;
+    $('home').hidden = true;
+    $('view').hidden = false;
+    $('view').innerHTML = `
+      <div class="notice">
+        ${icon('alert')}
+        <h1>Could not load the skills</h1>
+        <p class="lede">${limited
+          ? 'GitHub is limiting requests from your network. Try again later.'
+          : 'Check your connection and try again.'}</p>
+        <button class="btn" type="button" onclick="location.reload()">${icon('retry')}Try again</button>
+      </div>`;
+  }
+
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-copy]');
+    if (!button) return;
+    const command = button.previousElementSibling;
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      button.innerHTML = `${icon('check')}Copied`;
+    } catch {
+      // Clipboard access refused: select the command so it can be copied by hand.
+      getSelection().selectAllChildren(command);
+      button.innerHTML = `${icon('check')}Selected`;
     }
+    setTimeout(() => { button.innerHTML = `${icon('copy')}Copy`; }, 1800);
+  });
 
-    async function fetchRawMarkdown(slug) {
-      const cacheBust = Date.now();
-      const url = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${slug}/SKILL.md?v=${cacheBust}`;
-      const response = await fetch(url, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`Could not fetch SKILL.md for ${slug}`);
-      return response.text();
-    }
-
-    async function discoverSkillSlugs() {
-      const cacheBust = Date.now();
-      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/main?recursive=1&v=${cacheBust}`;
-      const response = await fetch(apiUrl, {
-        cache: 'no-store',
-        headers: { Accept: 'application/vnd.github+json' }
-      });
-      if (!response.ok) throw new Error('Could not load the repository tree');
-
-      const data = await response.json();
-      return data.tree
-        .filter(item => item.type === 'blob' && /^[^/]+\/SKILL\.md$/.test(item.path))
-        .map(item => item.path.split('/')[0])
-        .sort();
-    }
-
-    async function loadSkillsDirectly() {
-      const loadingIndicator = document.getElementById('loadingIndicator');
-      try {
-        const slugs = await discoverSkillSlugs();
-        const results = await Promise.all(slugs.map(async (slug) => {
-          const raw = await fetchRawMarkdown(slug);
-          const { frontmatter, body } = parseFrontmatter(raw);
-
-          return {
-            slug,
-            name: frontmatter.name || slug,
-            description: frontmatter.description || '',
-            version: frontmatter.metadata?.version || '1.0.0',
-            author: frontmatter.metadata?.author || 'JoshiMinh',
-            tags: Array.isArray(frontmatter.metadata?.tags) ? frontmatter.metadata.tags : [],
-            path: `${slug}/SKILL.md`,
-            rawMarkdown: body,
-            html: marked.parse(body)
-          };
-        }));
-
-        loadedSkills = results;
-        loadingIndicator.classList.add('hidden');
-        document.getElementById('skillsGrid').classList.remove('hidden');
-        renderSkills();
-      } catch (error) {
-        console.error(error);
-        loadingIndicator.innerHTML = '<p>Could not load skills from GitHub. Reload to try again.</p>';
-      }
-    }
-
-    function renderSkills() {
-      const grid = document.getElementById('skillsGrid');
-      const input = document.getElementById('searchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      const query = (input.value || '').trim().toLowerCase();
-      
-      if (query) {
-        clearBtn.classList.remove('hidden');
+  document.addEventListener('keydown', event => {
+    const search = $('search');
+    const searching = document.activeElement === search;
+    if (event.key === '/' && !searching && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      if (selected()) {
+        location.hash = '';
+        addEventListener('hashchange', () => search.focus(), { once: true });
       } else {
-        clearBtn.classList.add('hidden');
+        search.focus();
       }
-
-      const filtered = loadedSkills.filter(skill => {
-        return !query || 
-          skill.name.toLowerCase().includes(query) || 
-          skill.tags.some(tag => tag.toLowerCase().includes(query)) ||
-          skill.description.toLowerCase().includes(query) || 
-          skill.rawMarkdown.toLowerCase().includes(query);
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        document.getElementById('noResults').classList.remove('hidden');
-        return;
-      }
-
-      document.getElementById('noResults').classList.add('hidden');
-
-      grid.innerHTML = filtered.map(skill => {
-        const installCmd = `npx skills add ${REPO_OWNER}/${REPO_NAME} --skill ${skill.slug} --copy -y`;
-        const tags = skill.tags.map(tag => `
-          <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">${tag}</span>
-        `).join('');
-        return `
-          <div class="bg-surface border border-border hover:border-zinc-700 rounded-xl p-5 flex flex-col justify-between transition-all group shadow-sm hover:shadow-md">
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-2.5">
-                <div class="flex flex-wrap gap-1.5">${tags}</div>
-                <span class="text-xs font-mono text-zinc-500">v${skill.version}</span>
-              </div>
-              <h3 class="font-bold text-base sm:text-lg text-white group-hover:text-blue-400 transition-colors mb-2">
-                ${skill.name}
-              </h3>
-              <p class="text-xs text-zinc-400 leading-relaxed line-clamp-3 mb-4">
-                ${skill.description}
-              </p>
-            </div>
-
-            <div class="pt-4 border-t border-border flex items-center justify-between gap-2">
-              <button 
-                onclick="openModal('${skill.slug}')" 
-                class="text-xs font-medium text-blue-400 hover:text-blue-300 flex items-center gap-1.5 transition-colors"
-              >
-                <span>View Spec</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </button>
-
-              <button 
-                onclick="copyCommand('${installCmd}', this)" 
-                class="px-2.5 py-1 bg-surfaceSecondary hover:bg-zinc-800 border border-border hover:border-zinc-600 rounded-lg text-xs font-mono text-zinc-300 transition-all flex items-center gap-1.5"
-                title="Copy install command"
-              >
-                <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                <span>Install</span>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
+    } else if (searching && event.key === 'Escape') {
+      search.value = '';
+      renderGrid();
+    } else if (searching && event.key === 'Enter' && matches().length) {
+      location.hash = matches()[0].slug;
+    } else if (event.key === 'Escape' && selected()) {
+      location.hash = '';
     }
+  });
 
-    function filterSkills() {
-      renderSkills();
-    }
+  $('search').addEventListener('input', renderGrid);
 
-    function clearSearch() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      input.focus();
-      renderSkills();
-    }
+  addEventListener('hashchange', () => {
+    if (!skills.length) return;
+    render();
+    $('main').focus({ preventScroll: true });
+    scrollTo(0, 0);
+  });
 
-    function copyCommand(cmd, btn) {
-      navigator.clipboard.writeText(cmd).then(() => {
-        const originalText = btn.innerHTML;
-        btn.innerHTML = `<span class="text-emerald-400 font-medium">Copied!</span>`;
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-        }, 1800);
-      });
-    }
-
-    function openModal(slug) {
-      const skill = loadedSkills.find(s => s.slug === slug);
-      if (!skill) return;
-
-      document.getElementById('modalTitle').innerText = skill.name;
-      document.getElementById('modalBadge').innerText = skill.tags.join(' · ');
-      document.getElementById('modalPath').innerText = skill.path;
-      document.getElementById('modalContent').innerHTML = skill.html;
-
-      const installCmd = `npx skills add ${REPO_OWNER}/${REPO_NAME} --skill ${skill.slug} --copy -y`;
-      const copyBtn = document.getElementById('modalCopyBtn');
-      copyBtn.onclick = () => copyCommand(installCmd, copyBtn);
-
-      // Syntax highlight code blocks
-      document.querySelectorAll('#modalContent pre code').forEach(el => {
-        hljs.highlightElement(el);
-      });
-
-      document.getElementById('docModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      document.getElementById('docModal').classList.add('hidden');
-      document.body.style.overflow = 'auto';
-    }
-
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === 'docModal') {
-        closeModal();
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        document.getElementById('searchInput').focus();
-      }
-    });
-
-    // Run dynamic fetch on load
-    loadSkillsDirectly();
-  </script>
+  loadSkills()
+    .then(result => { skills = result; render(); })
+    .catch(showError);
+</script>
 </body>
 </html>
