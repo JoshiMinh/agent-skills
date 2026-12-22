@@ -1,19 +1,27 @@
 ---
-name: website-compliance-auditor
-description: Audit a website for accessibility, privacy and consent behavior, consumer disclosures, and security-header hygiene. Use for an explicit website compliance review; distinguish engineering evidence from legal conclusions and do not activate for ordinary UI work.
+name: website-audit
+description: Audit a website for accessibility (WCAG 2.2 AA), privacy and cookie consent, consumer disclosures, and security headers, backed by source and live-browser evidence. Use before a public launch, after adding analytics, accounts, or payments, or for a requested compliance review. Flags legal questions for review rather than deciding them. Not for ordinary UI work.
+compatibility: Website source and ripgrep. Live checks need a running URL and a browser.
 metadata:
   author: JoshiMinh
-  version: "2.2.0"
-  tags: ["Accessibility", "Privacy", "Security"]
+  version: "3.0.0"
+  updated: "2026-12-22"
+  category: audit
+  mode: "report only"
+  stack: "HTML, HTTP headers, Google Consent Mode v2"
+  tags: "Accessibility, Privacy, Security"
+  related: "extension-audit, stackbase-ui"
+  homepage: "https://joshiminh.github.io/agent-skills/#website-audit"
 ---
 
-# Website Compliance Auditor
+# Website Audit
 
-Audit accessibility (WCAG 2.2 AA), privacy (GDPR, CCPA/CPRA, ePrivacy), consumer disclosures, and security headers. Combine source review with a live browser check.
+## When to use
+An explicit compliance review covering accessibility (WCAG 2.2 AA), privacy (GDPR, CCPA/CPRA, ePrivacy), consumer disclosures, and security headers. Skip rules that do not apply: a free site with no accounts does not need a refund policy.
 
-Every PASS must cite inspected source or observed browser or network evidence. Use NOT CHECKED when live behavior, jurisdiction, policy text, or deployment headers cannot be verified. Label legal interpretations as items for review, not legal advice. Skip checks that do not apply: a free site with no accounts does not need a refund policy.
+## Rules
 
-## 1. Accessibility
+### 1. Accessibility
 - **Contrast (1.4.3, 1.4.11):** 4.5:1 for normal text; 3:1 for large text (24px, or 18.66px bold), UI components, and focus indicators.
 - **Images (1.1.1):** meaningful images have descriptive `alt`; decorative ones have `alt=""`.
 - **Keyboard (2.1.1, 2.1.2):** every control works by keyboard with no traps. Modals trap focus while open and release it on close.
@@ -23,7 +31,7 @@ Every PASS must cite inspected source or observed browser or network evidence. U
 - **Target size (2.5.8):** at least 24x24px; 44x44px is better on mobile.
 - **Structure (1.3.1):** use landmarks and do not skip heading levels.
 
-## 2. Privacy
+### 2. Privacy
 - **Policy:** linked from every page, naming the controller, data categories, legal basis, retention, sharing and subprocessors, and user rights.
 - **Minimization:** forms ask only for what is needed and mark optional fields.
 - **Consent:** non-essential cookies, analytics, pixels, and session recording stay off until the user opts in. No pre-ticked boxes; rejecting is as easy as accepting.
@@ -32,13 +40,13 @@ Every PASS must cite inspected source or observed browser or network evidence. U
 - **Sign-up:** link the policy, and do not bundle newsletter consent into account creation.
 - **Embeds:** use privacy modes (such as `youtube-nocookie.com`) or click-to-load, and sandbox iframes where possible.
 
-## 3. Consumer Trust
+### 3. Consumer trust
 - **Terms:** required with accounts, payments, or user uploads; cover acceptable use, termination, IP, and liability.
 - **Refunds:** for paid offers, state eligibility, withdrawal rights (14 days in the EU), cancellation, renewal, and timelines.
 - **Identity:** commercial sites show the legal name, address, contact, and registration or VAT number where required.
 - **Honesty:** no unsupported claims, fake reviews, undisclosed endorsements, fake countdowns, or pre-selected add-ons.
 
-## 4. Security Headers
+### 4. Security headers
 
 | Header | Recommended value |
 | :--- | :--- |
@@ -51,7 +59,9 @@ Every PASS must cite inspected source or observed browser or network evidence. U
 
 Use a new nonce per response, or script hashes on static pages. Report `'unsafe-inline'` in `script-src` as a WARN. Add the third-party origins the site needs.
 
-## Search Commands
+## Checks
+Combine source review with a live browser check.
+
 ```bash
 rg -n "<button" -g "*.tsx"
 rg -n "<img|<Image" -g "*.tsx"
@@ -59,6 +69,8 @@ rg -n "outline-none" -g "*.tsx"
 ```
 
 ## Report
+Every PASS must cite inspected source or observed browser or network evidence. Use NOT CHECKED when live behavior, jurisdiction, policy text, or deployment headers cannot be verified. Label legal interpretations as items for review, not legal advice.
+
 Open with the number of checks passed, warned, failed, and not checked. Then report each applicable check:
 
 ```text

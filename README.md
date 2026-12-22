@@ -77,6 +77,7 @@ Each skill states when it should and should not apply. Read it in the catalog be
 │       └── SKILL.md    one folder per skill
 ├── index.html          catalog page
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -89,26 +90,34 @@ Each skill states when it should and should not apply. Read it in the catalog be
    ---
    name: skill-name
    description: What the skill does, when to use it, and when not to.
+   compatibility: Tools and project type the skill needs.
    metadata:
      author: your-name
      version: "1.0.0"
-     tags: ["First Tag", "Second Tag"]
+     updated: "2026-01-31"
+     category: maintenance
+     mode: "report only"
+     stack: "First Tool, Second Tool"
+     tags: "First Tag, Second Tag"
+     related: "other-skill"
+     homepage: "https://joshiminh.github.io/agent-skills/#skill-name"
    ---
    ```
 
-3. Write the instructions below it, beginning with a `#` heading.
-4. Raise `version` whenever you change an existing skill.
+3. Write the instructions below it, beginning with a `#` heading, then `## When to use`, `## Rules`, `## Checks`, and `## Report`.
+4. Raise `version` and set `updated` whenever you change an existing skill.
 
 Guidelines:
 
 - `name` must match the folder name.
 - The description is what the agent matches against, so state both the trigger and the limits.
-- Keep `description` and `tags` on one line each; the catalog page reads them that way.
+- Keep every frontmatter field on one line; the catalog page reads them that way.
+- Values under `metadata` are text, as the [Agent Skills specification](https://agentskills.io/specification) requires. Write lists as comma-separated text.
 - Keep instructions short and specific. Include commands and limits, and leave out general advice the agent already follows.
 
 ## Catalog page
 
-[index.html](index.html) is a single static page with no build step, published with GitHub Pages. It finds every `SKILL.md` under `skills/` on the `main` branch and renders it, so a new skill appears once it is pushed.
+[index.html](index.html) is a single static page with no build step, published with GitHub Pages. It finds every `SKILL.md` under `skills/` on the `main` branch and renders it, so a new skill appears once it is pushed. On the page you can filter by category and add several skills to one install command.
 
 To preview changes to the page locally:
 

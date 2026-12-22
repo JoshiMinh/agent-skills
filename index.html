@@ -13,31 +13,39 @@
   :root {
     color-scheme: dark;
     --bg: #0a0a0a;
-    --surface: #121212;
-    --raised: #1b1b1b;
-    --line: #262626;
-    --line-strong: #404040;
+    --surface: #111111;
+    --raised: #1a1a1a;
+    --line: #242424;
+    --line-strong: #454545;
     --text: #ededed;
     --muted: #a3a3a3;
-    --faint: #8a8a8a;
+    --faint: #858585;
     --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --header: 3.25rem;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
   }
+  body.has-tray { padding-bottom: 4.5rem; }
   a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   main:focus { outline: none; }
+  mark { color: var(--bg); background: var(--text); border-radius: 2px; }
 
   .i {
     flex: none;
-    width: 1.15em;
-    height: 1.15em;
+    width: 1.1em;
+    height: 1.1em;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
@@ -45,19 +53,28 @@
     stroke-linejoin: round;
   }
 
-  .container { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  .container { width: 100%; max-width: 62rem; margin: 0 auto; padding-inline: 1.25rem; }
 
   header {
     position: sticky;
     top: 0;
-    z-index: 1;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(10px);
+    z-index: 3;
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
-  header .container { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; }
-  .brand { display: flex; align-items: center; gap: .55rem; font: 600 .9rem var(--mono); text-decoration: none; }
-  .brand .i { width: 1.3rem; height: 1.3rem; }
+  header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--text);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
+  header .container { display: flex; align-items: center; justify-content: space-between; height: var(--header); }
+  .brand { display: flex; align-items: center; gap: .5rem; font: 600 .85rem var(--mono); text-decoration: none; }
+  .brand .i { width: 1.25rem; height: 1.25rem; transition: transform .4s var(--ease); }
+  .brand:hover .i { transform: rotate(60deg); }
   .brand span { color: var(--faint); }
 
   .btn {
@@ -65,137 +82,242 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    gap: .45rem;
-    padding: .4rem .8rem;
-    font: 500 .82rem system-ui, sans-serif;
+    gap: .4rem;
+    height: 2.1rem;
+    padding: 0 .8rem;
+    font-size: .8rem;
+    font-weight: 500;
     text-decoration: none;
     color: var(--text);
     background: var(--raised);
     border: 1px solid var(--line);
     border-radius: 8px;
-    cursor: pointer;
+    transition: border-color .15s, background-color .15s, color .15s, transform .15s var(--ease);
   }
-  .btn:hover { border-color: var(--line-strong); background: #232323; }
+  .btn:hover { border-color: var(--line-strong); background: #222; }
+  .btn:active { transform: scale(.96); }
+  .btn[aria-pressed="true"], .btn.primary { color: var(--bg); background: var(--text); border-color: var(--text); }
 
-  main.container { padding-block: 3rem 4rem; }
-  h1 { margin: 0; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.025em; }
-  .lede { max-width: 38rem; margin: .6rem 0 0; color: var(--muted); }
+  main { flex: 1; }
+  main.container { padding-block: 2rem 3rem; }
+  h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; letter-spacing: -.025em; }
+  .lede { margin: .4rem 0 0; color: var(--muted); }
 
   .cmd {
     display: flex;
     align-items: center;
-    gap: .75rem;
-    max-width: 38rem;
-    margin-top: 1.5rem;
-    padding: .45rem .45rem .45rem .9rem;
+    gap: .7rem;
+    margin-top: 1.1rem;
+    padding: .35rem .35rem .35rem .85rem;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 11px;
+    transition: border-color .2s;
   }
-  .cmd > .i { color: var(--faint); }
-  .cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: .82rem var(--mono); }
-  .cmd .btn { min-width: 6.25rem; }
+  .cmd:hover { border-color: var(--line-strong); }
+  .cmd .prompt { font: .82rem var(--mono); color: var(--faint); user-select: none; }
+  .cmd code { flex: 1; min-width: 0; font: .8rem/1.7 var(--mono); overflow-wrap: anywhere; }
+  .cmd code span { display: inline-block; max-width: 100%; }
+  .cmd .btn { min-width: 6rem; }
+  .hint { margin: .45rem 0 0; font-size: .78rem; color: var(--faint); }
 
-  .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin: 2.75rem 0 1rem; }
+  .toolbar {
+    position: sticky;
+    top: var(--header);
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+    margin-top: .9rem;
+    padding-block: .65rem;
+    background: var(--bg);
+  }
   .search {
     display: flex;
     align-items: center;
     gap: .6rem;
-    width: min(22rem, 100%);
-    padding: 0 .75rem;
+    height: 2.6rem;
+    padding: 0 .5rem 0 .85rem;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 11px;
     color: var(--faint);
+    transition: border-color .2s, box-shadow .2s;
   }
-  .search:focus-within { border-color: var(--muted); }
+  .search:focus-within { color: var(--text); border-color: var(--muted); box-shadow: 0 0 0 3px rgb(255 255 255 / .07); }
   .search input {
     flex: 1;
     min-width: 0;
-    padding: .55rem 0;
+    height: 100%;
+    padding: 0;
     font: inherit;
     color: var(--text);
     background: none;
     border: 0;
     outline: 0;
   }
-  kbd { padding: 0 .4rem; font: .72rem var(--mono); border: 1px solid var(--line-strong); border-radius: 4px; }
-  .count { margin: 0; font-size: .82rem; color: var(--faint); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .count { flex: none; font-size: .78rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+  kbd { padding: 0 .4rem; font: .72rem/1.6 var(--mono); color: var(--faint); border: 1px solid var(--line-strong); border-radius: 4px; }
+  .clear { display: grid; flex: none; place-items: center; width: 1.6rem; height: 1.6rem; padding: 0; background: var(--raised); border: 0; border-radius: 6px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: .75rem; }
+  .chips { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none; margin: -3px; padding: 3px; }
+  .chip {
+    flex: none;
+    padding: .2rem .7rem;
+    font-size: .76rem;
+    color: var(--muted);
+    text-transform: capitalize;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    transition: color .15s, background-color .2s, border-color .15s;
+  }
+  .chip small { margin-left: .2rem; opacity: .6; }
+  .chip:hover { color: var(--text); border-color: var(--line-strong); }
+  .chip[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
   .card {
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-    padding: 1.1rem;
-    text-decoration: none;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: .5rem;
+    overflow: hidden;
+    padding: .85rem .95rem;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    transition: border-color .15s, background .15s;
+    border-radius: 12px;
+    transition: border-color .2s, translate .25s var(--ease);
+    animation: rise .5s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
   }
-  .card:hover { border-color: var(--line-strong); background: var(--raised); }
-  .card > .i { align-self: flex-end; color: var(--faint); }
-  .card-head { display: flex; align-items: center; gap: .75rem; }
-  .tile {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    background: var(--raised);
-    border: 1px solid var(--line-strong);
-    border-radius: 10px;
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / .07), transparent 70%);
+    opacity: 0;
+    transition: opacity .25s;
+    pointer-events: none;
   }
-  .tile .i { width: 1.25rem; height: 1.25rem; }
-  .name { min-width: 0; font: 600 .85rem var(--mono); overflow-wrap: anywhere; }
+  .card:hover { border-color: var(--line-strong); translate: 0 -2px; }
+  .card:hover::before { opacity: 1; }
+  .card.picked { border-color: var(--muted); }
+  .card:has(.card-link:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+  .card-head { display: flex; align-items: center; gap: .6rem; }
+  .card-link { min-width: 0; font: 600 .84rem var(--mono); text-decoration: none; overflow-wrap: anywhere; outline: none; }
+  .card-link::after { content: ""; position: absolute; inset: 0; }
+  .category { font-size: .72rem; color: var(--faint); text-transform: capitalize; }
+  .card .add { position: relative; z-index: 1; height: 1.6rem; margin-left: auto; padding: 0 .55rem; font-size: .72rem; }
   .desc {
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     margin: 0;
-    font-size: .85rem;
+    font-size: .83rem;
     color: var(--muted);
   }
-  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: auto 0 0; padding: 0; list-style: none; }
-  .tags li { padding: 0 .55rem; font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .card-foot .i { color: var(--faint); transition: transform .25s var(--ease), color .2s; }
+  .card:hover .card-foot .i { color: var(--text); transform: translateX(3px); }
 
-  .detail { max-width: 46rem; margin: 0 auto; }
-  .title { display: flex; align-items: center; gap: 1rem; margin-top: 1.75rem; }
-  .title .tile { width: 3.25rem; height: 3.25rem; border-radius: 12px; }
-  .title .tile .i { width: 1.6rem; height: 1.6rem; }
-  .meta { margin: 0; font: .78rem var(--mono); color: var(--faint); overflow-wrap: anywhere; }
-  .detail .tags { margin: 1rem 0 0; }
-  .actions { margin-top: .75rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+  .tags li { padding: 0 .5rem; font-size: .7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; }
+  .tags li.note { color: var(--text); border-style: dashed; border-color: var(--line-strong); }
 
-  .md { margin-top: 2rem; padding: .5rem 1.5rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-  .md h2 { margin: 1.75rem 0 .5rem; font-size: 1.05rem; }
-  .md h3 { margin: 1.25rem 0 .5rem; font-size: .95rem; }
-  .md ul, .md ol { padding-left: 1.25rem; }
-  .md li { margin: .25rem 0; }
+  .skeleton { height: 7.6rem; background: linear-gradient(100deg, var(--surface) 40%, var(--raised) 50%, var(--surface) 60%) 0 / 200% 100%; border: 1px solid var(--line); border-radius: 12px; animation: shimmer 1.2s linear infinite; }
+
+  .empty { display: grid; justify-items: center; gap: .75rem; padding: 3rem 1rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+  .empty p { margin: 0; }
+
+  .detail > * { animation: rise .45s var(--ease) backwards; }
+  .detail > :nth-child(2) { animation-delay: 50ms; }
+  .detail > :nth-child(3) { animation-delay: 100ms; }
+  .detail-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .pager { display: flex; gap: .35rem; }
+  .pager .btn { width: 2.1rem; padding: 0; }
+  .intro { margin-top: 1.4rem; }
+  .meta { margin: 0 0 .2rem; font: .75rem var(--mono); color: var(--faint); overflow-wrap: anywhere; }
+  .intro .lede { font-size: .93rem; }
+  .intro .tags { margin-top: .7rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
+
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; gap: .9rem; margin-top: 1.4rem; }
+  .md { padding: .2rem 1.25rem .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .md h2, .md h3 { scroll-margin-top: calc(var(--header) + 1rem); }
+  .md h2 { margin: 1.4rem 0 .5rem; font-size: 1rem; }
+  .md h3 { margin: 1.1rem 0 .4rem; font-size: .9rem; }
+  .md ul, .md ol { padding-left: 1.2rem; }
+  .md li { margin: .2rem 0; }
   .md li::marker { color: var(--faint); }
-  .md code { padding: .1rem .3rem; font: .85em var(--mono); background: var(--raised); border-radius: 4px; }
-  .md pre { padding: .9rem 1rem; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+  .md code { padding: .1rem .3rem; font: .83em var(--mono); background: var(--raised); border-radius: 4px; }
+  .md pre { padding: .8rem .95rem; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
   .md pre code { padding: 0; background: none; }
-  .md table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .85rem; }
-  .md th, .md td { padding: .45rem .75rem; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  .md table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .83rem; }
+  .md th, .md td { padding: .4rem .65rem; text-align: left; vertical-align: top; border: 1px solid var(--line); }
   .md th { background: var(--raised); }
 
-  .notice { display: grid; justify-items: start; gap: .9rem; }
-  .notice > .i { width: 2rem; height: 2rem; color: var(--muted); }
+  aside { position: sticky; top: calc(var(--header) + .9rem); display: grid; gap: .65rem; max-height: calc(100vh - var(--header) - 1.8rem); overflow-y: auto; }
+  .panel { padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 12px; }
+  .panel h2 { margin: 0 0 .45rem; font-size: .7rem; font-weight: 600; color: var(--faint); letter-spacing: .07em; text-transform: uppercase; }
+  .toc { display: grid; }
+  .toc button { padding: .15rem 0 .15rem .65rem; text-align: left; font-size: .8rem; color: var(--muted); background: none; border: 0; border-left: 1px solid var(--line); transition: color .15s, border-color .15s; }
+  .toc button.sub { padding-left: 1.4rem; }
+  .toc button:hover, .toc button[aria-current] { color: var(--text); border-left-color: var(--text); }
+  dl { display: grid; gap: .45rem; margin: 0; font-size: .8rem; }
+  dt { font-size: .7rem; color: var(--faint); }
+  dd { margin: 0; color: var(--muted); }
+  .related { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .related a { padding: .1rem .5rem; font: .72rem var(--mono); color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; transition: color .15s, border-color .15s; }
+  .related a:hover { color: var(--text); border-color: var(--line-strong); }
 
-  footer { border-top: 1px solid var(--line); color: var(--faint); font-size: .8rem; }
-  footer .container { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+  .tray {
+    position: fixed;
+    bottom: .9rem;
+    left: 50%;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .4rem .4rem .9rem;
+    font-size: .82rem;
+    white-space: nowrap;
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .6);
+    translate: -50% 0;
+    animation: pop .35s var(--ease);
+  }
+  .tray strong { margin-right: .4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  footer { border-top: 1px solid var(--line); color: var(--faint); font-size: .78rem; }
+  footer .container { display: flex; align-items: center; justify-content: space-between; padding-block: .9rem; }
   footer a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
   footer a:hover { color: var(--text); }
 
-  @media (max-width: 560px) {
-    main.container { padding-top: 2rem; }
-    kbd { display: none; }
-    .md { padding-inline: 1rem; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+  @media (max-width: 800px) {
+    .columns { grid-template-columns: minmax(0, 1fr); }
+    aside { position: static; order: -1; max-height: none; }
+    .toc-panel { display: none; }
+    dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    main.container { padding-top: 1.4rem; }
+    kbd, .hint .keys { display: none; }
+    .md { padding-inline: .95rem; }
+    .cmd .prompt { display: none; }
+    .cmd .btn { min-width: 0; }
+    .cmd .btn span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -203,21 +325,13 @@
   <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m8 0h6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m7 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Zm0 6v4m0 3h.01"/></symbol>
-  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm7 0v5h5"/></symbol>
-  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11m-2-2 4 4m1-8v4m-2-2h4M6 4v4M4 6h4"/></symbol>
-  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
-  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16m-5 0h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7Zm14 0-3 7a3 3 0 0 0 6 0l-3-7Z"/></symbol>
-  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 5a2 2 0 0 1 4 0v1h4a1 1 0 0 1 1 1v3h-1a2 2 0 0 0 0 4h1v5a1 1 0 0 1-1 1h-4v-1a2 2 0 0 0-4 0v1H6a1 1 0 0 1-1-1v-4h1a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h4V5Z"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6l-7-3Zm-3 9 2 2 4-4"/></symbol>
 </svg>
 
 <header>
@@ -230,24 +344,39 @@
 <main class="container" id="main" tabindex="-1">
   <section id="home">
     <h1>Agent Skills</h1>
-    <p class="lede">Reusable playbooks for coding agents. Open one to read it, or install the whole set.</p>
+    <p class="lede">Reusable playbooks for coding agents. Open one to read it, or add several to one install command.</p>
     <div class="cmd">
-      <svg class="i"><use href="#i-terminal"/></svg>
-      <code>npx skills add JoshiMinh/agent-skills --copy -y</code>
-      <button class="btn" type="button" data-copy><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+      <span class="prompt" aria-hidden="true">$</span>
+      <code id="install"></code>
+      <button class="btn" type="button" data-copy><svg class="i"><use href="#i-copy"/></svg><span>Copy</span></button>
     </div>
+    <p class="hint"><span id="install-note">Installs every skill.</span><span class="keys"> Press <kbd>/</kbd> to search, arrow keys to move, <kbd>Enter</kbd> to open.</span></p>
     <div class="toolbar">
       <label class="search">
         <svg class="i"><use href="#i-search"/></svg>
-        <input id="search" type="search" placeholder="Search skills" aria-label="Search skills" autocomplete="off">
-        <kbd>/</kbd>
+        <input id="search" type="search" placeholder="Search names, tags, and instructions" aria-label="Search skills" autocomplete="off" spellcheck="false">
+        <span class="count" id="count" role="status">Loading…</span>
+        <kbd id="slash">/</kbd>
+        <button class="clear" id="clear" type="button" aria-label="Clear search" hidden><svg class="i"><use href="#i-close"/></svg></button>
       </label>
-      <p class="count" id="count" role="status">Loading skills…</p>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <p id="empty-text"></p>
+      <button class="btn" type="button" data-reset>Show all skills</button>
+    </div>
   </section>
   <div id="view" hidden></div>
 </main>
+
+<div class="tray" id="tray" hidden>
+  <strong id="picked-count" role="status"></strong>
+  <button class="btn primary" type="button" data-copy-picked><svg class="i"><use href="#i-copy"/></svg>Copy command</button>
+  <button class="btn" type="button" data-unpick>Clear</button>
+</div>
 
 <footer>
   <div class="container">
@@ -260,21 +389,37 @@
   const REPO = 'JoshiMinh/agent-skills';
   // A local preview reads the files on disk, so unpushed changes show up.
   const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  const ICONS = {
-    'clean-code-refactor': 'wand',
-    'codebase-doctor': 'pulse',
-    'monorepo-reusability': 'layers',
-    'stackbase-license': 'scale',
-    'web-extension-auditor': 'puzzle',
-    'website-compliance-auditor': 'shield'
-  };
+  const EASE = 'cubic-bezier(.16, 1, .3, 1)';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = id => document.getElementById(id);
+  const picked = new Set();
   let skills = [];
+  let category = '';
+  let listScroll = 0;
+  let onList = true;
 
   const escapeHtml = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-  const tile = slug => `<span class="tile">${icon(ICONS[slug] || 'file')}</span>`;
-  const tagList = tags => `<ul class="tags">${tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>`;
+  const list = text => text.split(',').map(item => item.trim()).filter(Boolean);
+  const query = () => $('search').value.trim().toLowerCase();
+  const selected = () => skills.find(skill => skill.slug === location.hash.slice(1));
+
+  const commandParts = slugs => ['npx skills add', REPO, ...slugs.map(slug => `--skill ${slug}`), '--copy -y'];
+  const command = slugs => commandParts(slugs).join(' ');
+  // Each part is its own box, so a long command wraps between flags, not inside a name.
+  const commandHtml = slugs => commandParts(slugs).map(part => `<span>${escapeHtml(part)}</span>`).join(' ');
+
+  function mark(text, term) {
+    if (!term) return escapeHtml(text);
+    const lower = text.toLowerCase();
+    let html = '';
+    let from = 0;
+    for (let at = lower.indexOf(term); at !== -1; at = lower.indexOf(term, from)) {
+      html += `${escapeHtml(text.slice(from, at))}<mark>${escapeHtml(text.slice(at, at + term.length))}</mark>`;
+      from = at + term.length;
+    }
+    return html + escapeHtml(text.slice(from));
+  }
 
   async function get(url) {
     const response = await fetch(url, LOCAL ? { cache: 'no-store' } : {});
@@ -287,17 +432,22 @@
     const field = key => (head.match(new RegExp(`^\\s*${key}:[ \\t]*(.*)$`, 'm'))?.[1] || '')
       .trim().replace(/^["']|["']$/g, '');
     const heading = body.match(/^\s*# (.+)\r?\n/);
-    let tags = [];
-    try { tags = JSON.parse(field('tags') || '[]'); } catch { /* show no tags */ }
 
     return {
       slug,
-      tags,
+      raw,
+      tags: list(field('tags')),
+      related: list(field('related')),
       description: field('description'),
       version: field('version'),
+      updated: field('updated'),
+      category: field('category') || 'other',
+      mode: field('mode'),
+      stack: field('stack'),
+      compatibility: field('compatibility'),
       title: heading ? heading[1] : slug,
       html: marked.parse(heading ? body.slice(heading[0].length) : body),
-      searchText: `${slug} ${tags.join(' ')} ${raw}`.toLowerCase()
+      searchText: `${slug} ${raw}`.toLowerCase()
     };
   }
 
@@ -325,61 +475,211 @@
     }));
   }
 
-  const selected = () => skills.find(skill => skill.slug === location.hash.slice(1));
+  const matches = () => skills.filter(skill =>
+    (!category || skill.category === category) && skill.searchText.includes(query()));
 
-  const matches = () => {
-    const query = $('search').value.trim().toLowerCase();
-    return skills.filter(skill => skill.searchText.includes(query));
+  const addButton = (slug, extra = '') => {
+    const on = picked.has(slug);
+    return `<button class="btn ${extra}" type="button" data-add="${escapeHtml(slug)}" aria-pressed="${on}"
+      aria-label="${on ? 'Remove' : 'Add'} ${escapeHtml(slug)} ${on ? 'from' : 'to'} the install command">
+      ${icon(on ? 'check' : 'plus')}${on ? 'Added' : 'Add'}</button>`;
   };
 
-  const card = skill => `
-    <a class="card" href="#${escapeHtml(skill.slug)}">
-      <span class="card-head">${tile(skill.slug)}<span class="name">${escapeHtml(skill.slug)}</span></span>
-      <p class="desc">${escapeHtml(skill.description)}</p>
-      ${tagList(skill.tags)}
-      ${icon('arrow-right')}
-    </a>`;
-
-  function renderGrid() {
-    const found = matches();
-    $('count').textContent = found.length === skills.length
-      ? `${skills.length} skills`
-      : `${found.length} of ${skills.length} skills`;
-    $('grid').innerHTML = found.map(card).join('');
+  function cardBody(skill) {
+    const term = query();
+    const visibleText = `${skill.slug} ${skill.description} ${skill.tags.join(' ')}`.toLowerCase();
+    const hidden = term && !visibleText.includes(term);
+    return `
+      <div class="card-head">
+        <a class="card-link" href="#${escapeHtml(skill.slug)}">${mark(skill.slug, term)}</a>
+        <span class="category">${escapeHtml(skill.category)}</span>
+        ${addButton(skill.slug, 'add')}
+      </div>
+      <p class="desc">${mark(skill.description, term)}</p>
+      <div class="card-foot">
+        <ul class="tags">
+          ${skill.tags.map(tag => `<li>${mark(tag, term)}</li>`).join('')}
+          ${hidden ? '<li class="note">Found in instructions</li>' : ''}
+        </ul>
+        ${icon('arrow-right')}
+      </div>`;
   }
 
-  const detail = skill => `
-    <article class="detail">
-      <a class="btn" href="#">${icon('arrow-left')}All skills</a>
-      <div class="title">
-        ${tile(skill.slug)}
-        <div>
-          <p class="meta">${escapeHtml(skill.slug)}${skill.version ? ` · v${escapeHtml(skill.version)}` : ''}</p>
+  // Cards stay in the page and move to their new places when the filter changes.
+  function renderGrid({ animate = true } = {}) {
+    const cards = [...$('grid').children];
+    const before = new Map(cards.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()]));
+    const found = new Set(matches().map(skill => skill.slug));
+
+    for (const card of cards) {
+      const skill = skills.find(item => item.slug === card.dataset.slug);
+      card.hidden = !found.has(skill.slug);
+      card.classList.toggle('picked', picked.has(skill.slug));
+      card.innerHTML = cardBody(skill);
+    }
+
+    $('count').textContent = found.size === skills.length ? `${skills.length} skills` : `${found.size} of ${skills.length}`;
+    $('empty').hidden = found.size > 0;
+    $('empty-text').textContent = `No skills match “${$('search').value.trim()}”${category ? ` in ${category}` : ''}.`;
+    $('clear').hidden = !$('search').value;
+    $('slash').hidden = Boolean($('search').value);
+
+    if (!animate || reducedMotion.matches) return;
+    for (const card of cards.filter(item => !item.hidden)) {
+      const old = before.get(card);
+      const now = card.getBoundingClientRect();
+      if (!old) {
+        card.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 250, easing: EASE });
+      } else if (old.left !== now.left || old.top !== now.top) {
+        card.animate([{ transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }, { transform: 'none' }], { duration: 350, easing: EASE });
+      }
+    }
+  }
+
+  function renderChips() {
+    const counts = new Map();
+    for (const skill of skills) counts.set(skill.category, (counts.get(skill.category) || 0) + 1);
+    const chips = [['', 'All', skills.length], ...[...counts].sort().map(([name, total]) => [name, name, total])];
+    $('chips').innerHTML = chips.map(([value, label, total]) => `
+      <button class="chip" type="button" data-category="${escapeHtml(value)}" aria-pressed="${value === category}">
+        ${escapeHtml(label)} <small>${total}</small>
+      </button>`).join('');
+  }
+
+  function renderPicked() {
+    const slugs = [...picked].sort();
+    $('install').innerHTML = commandHtml(slugs);
+    $('install-note').textContent = slugs.length
+      ? `Installs ${slugs.length} selected ${slugs.length === 1 ? 'skill' : 'skills'}.`
+      : 'Installs every skill.';
+    $('tray').hidden = !slugs.length;
+    $('picked-count').textContent = `${slugs.length} selected`;
+    document.body.classList.toggle('has-tray', slugs.length > 0);
+  }
+
+  function togglePick(slug) {
+    if (!picked.delete(slug)) picked.add(slug);
+    renderPicked();
+    renderGrid({ animate: false });
+    const detailButton = $('view').querySelector('[data-add]');
+    if (detailButton) detailButton.outerHTML = addButton(detailButton.dataset.add);
+    // The button was redrawn, so put the focus back on its replacement.
+    const scope = onList ? $('grid') : $('view');
+    scope.querySelector(`[data-add="${CSS.escape(slug)}"]`)?.focus({ preventScroll: true });
+  }
+
+  function detail(skill) {
+    const at = skills.indexOf(skill);
+    const previous = skills[(at - 1 + skills.length) % skills.length];
+    const next = skills[(at + 1) % skills.length];
+    const facts = [['Category', skill.category], ['Mode', skill.mode], ['Stack', skill.stack], ['Requires', skill.compatibility], ['Updated', skill.updated]];
+    const related = skill.related.filter(slug => skills.some(item => item.slug === slug));
+    const name = escapeHtml(skill.slug);
+
+    return `
+      <article class="detail">
+        <nav class="detail-nav" aria-label="Skill">
+          <a class="btn" href="#">${icon('arrow-left')}All skills</a>
+          <span class="pager">
+            <a class="btn" href="#${escapeHtml(previous.slug)}" aria-label="Previous skill: ${escapeHtml(previous.slug)}" title="${escapeHtml(previous.slug)}">${icon('arrow-left')}</a>
+            <a class="btn" href="#${escapeHtml(next.slug)}" aria-label="Next skill: ${escapeHtml(next.slug)}" title="${escapeHtml(next.slug)}">${icon('arrow-right')}</a>
+          </span>
+        </nav>
+        <div class="intro">
+          <p class="meta">${name}${skill.version ? ` · v${escapeHtml(skill.version)}` : ''}</p>
           <h1>${escapeHtml(skill.title)}</h1>
+          <p class="lede">${escapeHtml(skill.description)}</p>
+          <ul class="tags">${skill.tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>
+          <div class="cmd">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>${commandHtml([skill.slug])}</code>
+            <button class="btn" type="button" data-copy>${icon('copy')}<span>Copy</span></button>
+          </div>
+          <div class="actions">
+            ${addButton(skill.slug)}
+            <button class="btn" type="button" data-copy-file>${icon('copy')}Copy SKILL.md</button>
+            <a class="btn" href="https://github.com/${REPO}/tree/main/skills/${encodeURIComponent(skill.slug)}">${icon('github')}View source${icon('external')}</a>
+          </div>
         </div>
-      </div>
-      <p class="lede">${escapeHtml(skill.description)}</p>
-      ${tagList(skill.tags)}
-      <div class="cmd">
-        ${icon('terminal')}
-        <code>npx skills add ${REPO} --skill ${escapeHtml(skill.slug)} --copy -y</code>
-        <button class="btn" type="button" data-copy>${icon('copy')}Copy</button>
-      </div>
-      <div class="actions">
-        <a class="btn" href="https://github.com/${REPO}/tree/main/skills/${encodeURIComponent(skill.slug)}">
-          ${icon('github')}View source${icon('external')}
-        </a>
-      </div>
-      <div class="md">${skill.html}</div>
-    </article>`;
+        <div class="columns">
+          <div class="md">${skill.html}</div>
+          <aside>
+            <section class="panel toc-panel"><h2>On this page</h2><div class="toc"></div></section>
+            <section class="panel">
+              <h2>Details</h2>
+              <dl>${facts.filter(([, value]) => value).map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>
+            </section>
+            ${related.length ? `<section class="panel"><h2>Related</h2><div class="related">${related.map(slug => `<a href="#${escapeHtml(slug)}">${escapeHtml(slug)}</a>`).join('')}</div></section>` : ''}
+          </aside>
+        </div>
+      </article>`;
+  }
+
+  function buildContents() {
+    const headings = [...$('view').querySelectorAll('.md h2, .md h3')];
+    headings.forEach((heading, index) => { heading.id = `section-${index}`; });
+    const toc = $('view').querySelector('.toc');
+    if (toc) {
+      toc.innerHTML = headings.map(heading => `
+        <button type="button" class="${heading.tagName === 'H3' ? 'sub' : ''}" data-jump="${heading.id}">${escapeHtml(heading.textContent)}</button>`).join('');
+    }
+  }
+
+  // Reading progress and the current section, on a skill's page only.
+  function trackReading() {
+    const room = document.documentElement.scrollHeight - innerHeight;
+    document.querySelector('header').style.setProperty('--progress', onList || room <= 0 ? 0 : Math.min(1, scrollY / room));
+    if (onList) return;
+    const headings = [...$('view').querySelectorAll('.md h2, .md h3')];
+    const current = headings.filter(heading => heading.getBoundingClientRect().top < 120).pop() || headings[0];
+    for (const button of $('view').querySelectorAll('[data-jump]')) {
+      button.toggleAttribute('aria-current', button.dataset.jump === current?.id);
+    }
+  }
 
   function render() {
     const skill = selected();
-    $('home').hidden = Boolean(skill);
-    $('view').hidden = !skill;
+    if (onList && skill) listScroll = scrollY;
+    onList = !skill;
+    $('home').hidden = !onList;
+    $('view').hidden = onList;
     $('view').innerHTML = skill ? detail(skill) : '';
     document.title = skill ? `${skill.slug} · Agent Skills` : 'Agent Skills';
+    if (skill) buildContents();
+    else renderGrid({ animate: false });
+    scrollTo(0, onList ? listScroll : 0);
+    trackReading();
+  }
+
+  function setSearch(value) {
+    $('search').value = value;
     renderGrid();
+  }
+
+  function setCategory(value) {
+    category = value;
+    for (const chip of $('chips').children) chip.setAttribute('aria-pressed', chip.dataset.category === value);
+    renderGrid();
+  }
+
+  const restore = new WeakMap();
+  async function copy(text, button, source) {
+    let result = `${icon('check')}<span>Copied</span>`;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Clipboard access refused: select the text so it can be copied by hand.
+      if (source) getSelection().selectAllChildren(source);
+      result = `<span>${source ? 'Selected' : 'Copy blocked'}</span>`;
+    }
+    const pending = restore.get(button);
+    const original = pending ? pending.original : button.innerHTML;
+    clearTimeout(pending?.timer);
+    button.innerHTML = result;
+    restore.set(button, {
+      original,
+      timer: setTimeout(() => { button.innerHTML = original; restore.delete(button); }, 1600)
+    });
   }
 
   function showError(error) {
@@ -387,63 +687,112 @@
     $('home').hidden = true;
     $('view').hidden = false;
     $('view').innerHTML = `
-      <div class="notice">
-        ${icon('alert')}
+      <div class="empty">
         <h1>Could not load the skills</h1>
-        <p class="lede">${limited
-          ? 'GitHub is limiting requests from your network. Try again later.'
-          : 'Check your connection and try again.'}</p>
-        <button class="btn" type="button" onclick="location.reload()">${icon('retry')}Try again</button>
+        <p>${limited ? 'GitHub is limiting requests from your network. Try again later.' : 'Check your connection and try again.'}</p>
+        <button class="btn" type="button" onclick="location.reload()">Try again</button>
       </div>`;
   }
 
-  document.addEventListener('click', async event => {
-    const button = event.target.closest('[data-copy]');
-    if (!button) return;
-    const command = button.previousElementSibling;
-    try {
-      await navigator.clipboard.writeText(command.textContent);
-      button.innerHTML = `${icon('check')}Copied`;
-    } catch {
-      // Clipboard access refused: select the command so it can be copied by hand.
-      getSelection().selectAllChildren(command);
-      button.innerHTML = `${icon('check')}Selected`;
+  document.addEventListener('click', event => {
+    const target = event.target.closest('button');
+    if (!target) return;
+    const { dataset } = target;
+    if ('copy' in dataset) {
+      const source = target.previousElementSibling;
+      copy(source.textContent, target, source);
+    } else if ('copyPicked' in dataset) {
+      copy(command([...picked].sort()), target, onList ? $('install') : null);
+    } else if ('copyFile' in dataset) {
+      copy(selected().raw, target);
+    } else if ('add' in dataset) {
+      togglePick(dataset.add);
+    } else if ('unpick' in dataset) {
+      picked.clear();
+      renderPicked();
+      if (onList) renderGrid({ animate: false });
+      else render();
+    } else if ('category' in dataset) {
+      setCategory(dataset.category);
+    } else if ('reset' in dataset) {
+      $('search').value = '';
+      setCategory('');
+    } else if (target.id === 'clear') {
+      event.preventDefault();
+      setSearch('');
+      $('search').focus();
+    } else if ('jump' in dataset) {
+      $(dataset.jump).scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     }
-    setTimeout(() => { button.innerHTML = `${icon('copy')}Copy`; }, 1800);
   });
 
+  // Arrow keys walk the cards as a grid.
+  function moveFocus(key) {
+    const links = [...$('grid').querySelectorAll('.card:not([hidden]) .card-link')];
+    const at = links.indexOf(document.activeElement);
+    const top = link => link.closest('.card').offsetTop;
+    const columns = links.filter(link => top(link) === top(links[0])).length;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[key];
+    if (at + step < 0) $('search').focus();
+    else links[Math.min(at + step, links.length - 1)].focus();
+  }
+
   document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || !skills.length) return;
     const search = $('search');
     const searching = document.activeElement === search;
-    if (event.key === '/' && !searching && !event.ctrlKey && !event.metaKey) {
+
+    if (event.key === '/' && !searching) {
       event.preventDefault();
-      if (selected()) {
-        location.hash = '';
-        addEventListener('hashchange', () => search.focus(), { once: true });
-      } else {
-        search.focus();
-      }
+      if (onList) return search.focus();
+      addEventListener('hashchange', () => search.focus(), { once: true });
+      location.hash = '';
     } else if (searching && event.key === 'Escape') {
-      search.value = '';
-      renderGrid();
+      event.preventDefault();
+      if (search.value) setSearch('');
+      else search.blur();
     } else if (searching && event.key === 'Enter' && matches().length) {
       location.hash = matches()[0].slug;
-    } else if (event.key === 'Escape' && selected()) {
+    } else if (searching && event.key === 'ArrowDown') {
+      event.preventDefault();
+      $('grid').querySelector('.card:not([hidden]) .card-link')?.focus();
+    } else if (event.key.startsWith('Arrow') && document.activeElement.classList.contains('card-link')) {
+      event.preventDefault();
+      moveFocus(event.key);
+    } else if (event.key === 'Escape' && !onList) {
       location.hash = '';
     }
   });
 
-  $('search').addEventListener('input', renderGrid);
+  $('search').addEventListener('input', () => renderGrid());
+
+  $('grid').addEventListener('pointermove', event => {
+    const card = event.target.closest('.card');
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--x', `${event.clientX - box.left}px`);
+    card.style.setProperty('--y', `${event.clientY - box.top}px`);
+  });
+
+  addEventListener('scroll', trackReading, { passive: true });
 
   addEventListener('hashchange', () => {
     if (!skills.length) return;
     render();
     $('main').focus({ preventScroll: true });
-    scrollTo(0, 0);
   });
 
+  history.scrollRestoration = 'manual';
+  renderPicked();
   loadSkills()
-    .then(result => { skills = result; render(); })
+    .then(result => {
+      skills = result;
+      $('grid').innerHTML = skills.map((skill, index) =>
+        `<article class="card" data-slug="${escapeHtml(skill.slug)}" style="--i: ${index}"></article>`).join('');
+      renderChips();
+      renderGrid({ animate: false });
+      render();
+    })
     .catch(showError);
 </script>
 </body>
