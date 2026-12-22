@@ -4,7 +4,7 @@ description: Find and remove waste in TypeScript, JavaScript, and React code. De
 compatibility: TypeScript or JavaScript project on Node.js. Uses tsc, knip, and madge, which may need downloading.
 metadata:
   author: stackbase
-  version: "2.0.0"
+  version: "2.0.1"
   updated: "2026-12-22"
   category: maintenance
   mode: "audit or edit"
@@ -55,17 +55,19 @@ Read `package.json` and the workspace layout first. Prefer the project's own scr
 Run the type check, tests, and build before changing anything, and note what already fails. Run them again afterwards. If the project has no tests, say that behavior was not verified.
 
 ### Types, dead code, and dependencies
+Run the installed compiler once per `tsconfig.json`; in a monorepo that means each app and package. Do not use `npx tsc` where TypeScript is not installed, because it downloads an unrelated package.
+
 ```bash
-npx tsc --noEmit
+pnpm exec tsc --noEmit -p apps/web/tsconfig.json   # npm: npx --no-install tsc
 npx knip
 ```
-`knip` reports unused files, exports, types, and dependencies, plus dependencies that are used but not listed. In a monorepo, run it from the workspace root.
+`knip` reports unused files, exports, types, and dependencies, plus dependencies that are used but not listed. In a monorepo, run it from the workspace root. Expect false positives for scripts run by hand and files loaded by URL, such as service workers.
 
 ### Circular imports
 ```bash
-npx madge --circular --extensions ts,tsx --ts-config tsconfig.json src
+npx madge --circular --extensions "ts,tsx" --ts-config tsconfig.json src
 ```
-Point it at each source root the project has.
+Point it at each source root the project has, and keep the quotes, or PowerShell splits the list. A run that processed 0 files is NOT CHECKED, even though it reports no cycles.
 
 ### Duplicate packages
 ```bash

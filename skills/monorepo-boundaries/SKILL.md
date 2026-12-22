@@ -4,7 +4,7 @@ description: Keep a JavaScript or TypeScript monorepo cleanly layered. Decides w
 compatibility: JavaScript or TypeScript workspace using pnpm, npm, or Yarn. madge is optional for finding cycles.
 metadata:
   author: stackbase
-  version: "2.0.0"
+  version: "2.0.1"
   updated: "2026-12-22"
   category: architecture
   mode: "review and refactor"
@@ -46,7 +46,7 @@ A common StackBase pattern, not a required shape. Each layer imports only from l
 ## Checks
 - Search for imports that reach into another package by relative path or `src/`.
 - Compare each package's imports with its declared dependencies.
-- Look for cycles with the project's tooling or `madge --circular`.
+- Look for cycles with the project's tooling or `madge --circular --extensions "ts,tsx"`. A run that processed 0 files is NOT CHECKED.
 - Type-check and build every consumer of a changed package, not only the package.
 
 ## Report
